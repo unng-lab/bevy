@@ -8,5 +8,5 @@ publish = false
 
 [dependencies]
 base64 = "0.22"
-bevy_app = { path = "../bevy_app", version = "=0.17.3", default-features = false, features = ["std"] }
+bevy_app = { path = "../bevy_app", version = "=0.20.1", default-features = false, features = ["std"] }
 serde_json = "1"

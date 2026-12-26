@@ -1,6 +1,6 @@
 # bevy_mcp
 
-An opt-in stdio MCP runner for a headless Bevy 0.17.3 app. It owns the app runner
+An opt-in stdio MCP runner for a headless Bevy 0.20.1 app. It owns the app runner
 and calls explicitly registered handlers on the world-owning thread. There is no
 HTTP server, unrestricted ECS mutation, file tool or process launcher.
 
