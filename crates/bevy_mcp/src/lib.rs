@@ -6,15 +6,39 @@ use std::io::{self, BufRead, Write};
 
 const MAX_LINE: u64 = 1024 * 1024;
 
-pub type Handler = fn(&mut App, &str, &Value) -> Result<Value, String>;
+pub type Handler<T = Value> = fn(&mut App, &str, &Value) -> Result<T, String>;
+
+/// Optional PNG content returned alongside structured metadata.
+pub struct ToolResult {
+    pub data: Value,
+    pub png: Option<Vec<u8>>,
+}
+
+impl From<Value> for ToolResult {
+    fn from(data: Value) -> Self {
+        Self { data, png: None }
+    }
+}
+
+impl ToolResult {
+    fn encode(self) -> Value {
+        use base64::{Engine, engine::general_purpose::STANDARD};
+        let mut content = vec![json!({"type":"text","text":self.data.to_string()})];
+        if let Some(bytes) = self.png {
+            content
+                .push(json!({"type":"image","mimeType":"image/png","data":STANDARD.encode(bytes)}));
+        }
+        json!({"content":content,"isError":false})
+    }
+}
 
 /// A tool catalog with closed, flat object schemas. Supported properties
 /// are bounded integers, booleans, and strings with an explicit enum.
-pub struct StdioPlugin {
+pub struct StdioPlugin<T = Value> {
     pub name: &'static str,
     pub version: &'static str,
     pub tools: fn() -> Vec<Value>,
-    pub call: Handler,
+    pub call: Handler<T>,
 }
 
 pub fn tool(name: &str, description: &str, properties: Value, required: &[&str]) -> Value {
@@ -54,7 +78,7 @@ fn error(id: &Value, code: i64, msg: &str) -> Value {
     json!({"jsonrpc":"2.0","id":id,"error":{"code":code,"message":msg}})
 }
 
-impl StdioPlugin {
+impl<T: Into<ToolResult>> StdioPlugin<T> {
     fn request(&self, app: &mut App, tools: &[Value], ready: &mut bool, q: Value) -> Option<Value> {
         let id = &q["id"];
         if q["jsonrpc"] != "2.0"
@@ -87,9 +111,7 @@ impl StdioPlugin {
                 let args = p.get("arguments").unwrap_or(&empty);
                 let name = t["name"].as_str()?;
                 match validate(&t["inputSchema"], args).and_then(|_| (self.call)(app, name, args)) {
-                    Ok(data) => {
-                        json!({"content":[{"type":"text","text":data.to_string()}],"isError":false})
-                    }
+                    Ok(data) => data.into().encode(),
                     Err(msg) => json!({"content":[{"type":"text","text":msg}],"isError":true}),
                 }
             }
@@ -132,7 +154,7 @@ impl StdioPlugin {
     }
 }
 
-impl Plugin for StdioPlugin {
+impl<T: Into<ToolResult> + 'static> Plugin for StdioPlugin<T> {
     fn build(&self, app: &mut App) {
         let runner = Self {
             name: self.name,

@@ -28,3 +28,9 @@ The runner does not tick on its own. Insert resources before calling
 `run()` and advance simulation explicitly inside a handler. Do not combine
 with a window/event-loop runner. The plugin does not turn an already
 running game into a server.
+
+For a tool that returns a rendered frame, use a handler returning
+`Result<bevy_mcp::ToolResult, String>` and construct
+`ToolResult { data: metadata, png: Some(png_bytes) }`. The runner emits
+one JSON text block and a standard MCP image block with base64 PNG data.
+Text-only tools can still return a JSON value, or convert it with `.into()`.
