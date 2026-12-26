@@ -1,0 +1,11 @@
+[package]
+name = "bevy_mcp"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Local stdio MCP runner for explicit Bevy tools"
+publish = false
+
+[dependencies]
+bevy_app = { path = "../bevy_app", version = "=0.17.3", default-features = false, features = ["std"] }
+serde_json = "1"
