@@ -1,0 +1,16 @@
+{
+  "name": "bevy-mcp",
+  "version": "0.2.0",
+  "description": "Подключение, управление и разработка MCP-инструментов приложений на форке unng-lab/bevy.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Bevy MCP",
+    "shortDescription": "Подключайте игры Bevy и проверяйте их MCP-команды.",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Проверь подключение Bevy MCP в текущем проекте.",
+      "Покажи доступные команды этой игры и узнай состояние симуляции.",
+      "Добавь в игру MCP-команду для чтения числа сущностей и проверь её."
+    ]
+  }
+}

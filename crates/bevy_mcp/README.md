@@ -1,5 +1,23 @@
 # bevy_mcp
 
+## Codex integration
+
+Run `./codex/install.ps1` from the fork root in PowerShell, or run
+`codex plugin marketplace add ./codex` followed by
+`codex plugin add bevy-mcp@bevy-local`. Keep this checkout for updates.
+Open a new session to use `$bevy-mcp` for connection checks and game control
+or `$bevy-mcp-dev` for handler development.
+
+Each trusted game project owns its stdio command and optional game skills
+in `.agents/skills/`. From the game's working directory, run
+`python <fork>/codex/plugins/bevy-mcp/skills/bevy-mcp/scripts/probe.py <binary> [args...]`
+with Python 3.11+ and the program's headless arguments. The probe lists tools
+and prints a project-specific TOML section for local `.codex/config.toml`.
+Review it before merging. Keep machine paths out of version control.
+Restart the session in the game project to load the server.
+
+## Runner
+
 An opt-in stdio MCP runner for a headless Bevy 0.20.1 app. It owns the app runner
 and calls explicitly registered handlers on the world-owning thread. There is no
 HTTP server, unrestricted ECS mutation, file tool or process launcher.

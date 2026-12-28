@@ -1,0 +1,10 @@
+{
+  "name": "bevy-local",
+  "interface": { "displayName": "UNNG Bevy" },
+  "plugins": [{
+    "name": "bevy-mcp",
+    "source": { "source": "local", "path": "./plugins/bevy-mcp" },
+    "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+    "category": "Developer Tools"
+  }]
+}
