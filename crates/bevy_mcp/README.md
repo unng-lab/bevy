@@ -2,19 +2,14 @@
 
 ## Codex integration
 
-Run `./codex/install.ps1` from the fork root in PowerShell, or run
-`codex plugin marketplace add ./codex` followed by
-`codex plugin add bevy-mcp@bevy-local`. Keep this checkout for updates.
-Open a new session to use `$bevy-mcp` for connection checks and game control
-or `$bevy-mcp-dev` for handler development.
+Run `./codex/install.ps1` from the fork root in PowerShell 7 with Cargo and Codex
+on PATH. It builds the standalone `bevy_engine` example, snapshots Cargo workspace
+metadata and installs the plugin. Repeat after changing manifests, rebuilding the
+server, moving the checkout or cleaning target. Start a new Codex session.
 
-Each trusted game project owns its stdio command and optional game skills
-in `.agents/skills/`. From the game's working directory, run
-`python <fork>/codex/plugins/bevy-mcp/skills/bevy-mcp/scripts/probe.py <binary> [args...]`
-with Python 3.11+ and the program's headless arguments. The probe lists tools
-and prints a project-specific TOML section for local `.codex/config.toml`.
-Review it before merging. Keep machine paths out of version control.
-Restart the session in the game project to load the server.
+Use `$bevy-mcp` to navigate the engine and inspect the minimal headless App.
+Use `$bevy-mcp-dev` to extend the server in this fork. No project configuration
+is needed. ECS and schedule queries describe only the server's own App.
 
 ## Runner
 
