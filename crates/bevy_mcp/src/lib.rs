@@ -1,7 +1,11 @@
 //! Opt-in MCP stdio runner for a headless Bevy App. Only the application's
 //! allowlisted tools run, serially, on the world-owning thread.
+#[cfg(feature = "capture")]
+pub mod capture;
+mod runtime;
 use bevy_app::{App, AppExit, Plugin};
-pub use serde_json::{Value, json};
+pub use runtime::*;
+pub use serde_json::{json, Value};
 use std::io::{self, BufRead, Write};
 
 const MAX_LINE: u64 = 1024 * 1024;
@@ -22,7 +26,7 @@ impl From<Value> for ToolResult {
 
 impl ToolResult {
     fn encode(self) -> Value {
-        use base64::{Engine, engine::general_purpose::STANDARD};
+        use base64::{engine::general_purpose::STANDARD, Engine};
         let mut content = vec![json!({"type":"text","text":self.data.to_string()})];
         if let Some(bytes) = self.png {
             content
